@@ -603,6 +603,30 @@
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 
+  .goals-input-wrap {
+    padding: 0 14px 14px;
+  }
+
+  .goals-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: #fff;
+    font-family: 'Heebo', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+    -moz-appearance: textfield;
+  }
+  .goals-input::-webkit-outer-spin-button,
+  .goals-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .goals-input:focus { border-color: var(--cyan); }
+  .goals-input::placeholder { color: rgba(255,255,255,0.2); font-size: 14px; font-weight: 400; }
+
   .loading { text-align: center; padding: 28px; color: rgba(255,255,255,0.22); font-size: 13px; line-height: 1.7; }
 </style>
 </head>
@@ -762,15 +786,18 @@ const SCORERS = [
 ];
 
 const QUESTIONS = [
-  {id:"champion",      title:"🏆 מי תהיה אלופת העולם?",         type:"team"},
-  {id:"runner_up",     title:"🥈 מי תהיה סגנית האלופה?",         type:"team"},
-  {id:"top_scorer",    title:"⚽ מי יבקיע הכי הרבה שערים?",      type:"scorer"},
-  {id:"disappointment",title:"😞 מי תהיה המאכזבת של המונדיאל?", type:"team"},
-  {id:"surprise",      title:"🌟 מי תהיה הפתעת המונדיאל?",       type:"team"},
+  {id:"champion",       title:"🏆 מי תהיה אלופת העולם?",            type:"team"},
+  {id:"runner_up",      title:"🥈 מי תהיה סגנית האלופה?",            type:"team"},
+  {id:"top_scorer",     title:"⚽ מי יבקיע הכי הרבה שערים?",         type:"scorer"},
+  {id:"top_scorer_goals",title:"🔢 כמה גולים יבקיע?",               type:"goals"},
+  {id:"max_game_goals", title:"🎯 מי הנבחרת שתבקיע הכי הרבה גולים במשחק אחד, וכמה שערים?", type:"combo"},
+  {id:"disappointment", title:"😞 מי תהיה המאכזבת של המונדיאל?",    type:"team"},
+  {id:"surprise",       title:"🌟 מי תהיה הפתעת המונדיאל?",          type:"team"},
 ];
 
 const LABELS = {
   champion:"אלופה", runner_up:"סגנית", top_scorer:"מבקיע",
+  top_scorer_goals:"גולים למבקיע", max_game_goals:"שיא גולים במשחק",
   disappointment:"מאכזבת", surprise:"הפתעה"
 };
 
@@ -889,10 +916,131 @@ function renderQuestions() {
   const wrap = document.getElementById("questions-wrap");
   wrap.innerHTML = "";
   QUESTIONS.forEach((q, i) => {
+    // Dynamic title for top scorer goals question
+    let title = q.title;
+    if (q.id === "top_scorer_goals") {
+      const scorer = userPredictions["top_scorer"];
+      title = scorer
+        ? `🔢 כמה גולים יבקיע ${scorer.name}?`
+        : `🔢 כמה גולים יבקיע מלך השערים שבחרת?`;
+    }
+
     const answered = userPredictions[q.id];
     const card = document.createElement("div");
-    card.className = "q-card" + (answered ? " answered" : "");
+    // For combo, only mark answered if both team and goals are set
+    const isFullyAnswered = q.type === "combo"
+      ? (answered && answered.team && answered.goals)
+      : !!answered;
+    card.className = "q-card" + (isFullyAnswered ? " answered" : "");
     card.id = "qcard-" + q.id;
+
+    // Goals type — number input
+    if (q.type === "goals") {
+      const currentVal = answered ? answered.value : "";
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-num">${String(i+1).padStart(2,"0")}</div>
+          <div class="q-title">${title}</div>
+          ${answered ? '<div class="q-check">✅</div>' : ''}
+        </div>
+        ${!isLocked ? `<div class="goals-input-wrap">
+          <input type="number" class="goals-input" id="goals-input-${q.id}" min="1" max="20"
+            placeholder="הכנס מספר..."
+            value="${currentVal}">
+        </div>` : (answered ? `<div class="q-selected" style="cursor:default">
+          <span>⚽</span><span>${answered.value} גולים</span>
+        </div>` : '')}
+      `;
+      wrap.appendChild(card);
+      if (!isLocked) {
+        const inp = card.querySelector(".goals-input");
+        inp.addEventListener("input", () => {
+          const v = parseInt(inp.value);
+          if (v > 0 && v <= 20) {
+            userPredictions[q.id] = { value: v, name: String(v), flag: "⚽" };
+            card.classList.add("answered");
+            card.querySelector(".q-num").style.color = "var(--cyan)";
+            card.querySelector(".q-num").style.opacity = "1";
+          }
+        });
+      }
+      return;
+    }
+
+    // Combo type — team dropdown + goals number
+    if (q.type === "combo") {
+      const teamVal  = answered ? answered.team  : null;
+      const goalsVal = answered ? answered.goals : "";
+      const isAnswered = teamVal && goalsVal;
+      card.className = "q-card" + (isAnswered ? " answered" : "");
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-num">${String(i+1).padStart(2,"0")}</div>
+          <div class="q-title">${title}</div>
+          ${isAnswered ? '<div class="q-check">✅</div>' : ''}
+        </div>
+        ${!isLocked ? `
+          <div style="padding:0 14px 6px;font-size:11px;color:rgba(255,255,255,0.4)">נבחרת:</div>
+          ${teamVal ? `<div class="q-selected combo-team-sel" data-qid="${q.id}">
+            <span class="flag">${teamVal.flag}</span>
+            <span>${teamVal.name}</span>
+            <span class="q-change">שנה ▾</span>
+          </div>` : `<div class="q-open-btn combo-open-btn">בחר נבחרת ▾</div>`}
+          <div class="q-dropdown" id="dropdown-${q.id}">
+            <input type="text" class="search-box" placeholder="🔍 חיפוש נבחרת...">
+            <div class="teams-list" id="list-${q.id}"></div>
+          </div>
+          <div style="padding:0 14px 6px;font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px">מספר שערים:</div>
+          <div class="goals-input-wrap">
+            <input type="number" class="goals-input combo-goals-inp" min="1" max="20"
+              placeholder="כמה שערים?" value="${goalsVal}">
+          </div>
+        ` : (isAnswered ? `<div class="q-selected" style="cursor:default">
+          <span>${teamVal.flag}</span><span>${teamVal.name}</span>
+          <span style="margin-right:auto;color:var(--cyan)">⚽ ${goalsVal}</span>
+        </div>` : '')}
+      `;
+      wrap.appendChild(card);
+      if (!isLocked) {
+        // Team dropdown toggle
+        const openBtn = card.querySelector(".combo-open-btn");
+        const selBtn  = card.querySelector(".combo-team-sel");
+        const dd = () => document.getElementById("dropdown-" + q.id);
+        if (openBtn) openBtn.addEventListener("click", () => dd()?.classList.toggle("open"));
+        if (selBtn)  selBtn.addEventListener("click",  () => dd()?.classList.toggle("open"));
+        // Search
+        const sb = card.querySelector(".search-box");
+        if (sb) sb.addEventListener("input", e => renderList(q.id, e.target.value, "team"));
+        renderList(q.id, "", "team");
+        // Override click in list to save team part only
+        setTimeout(() => {
+          const listEl = document.getElementById("list-" + q.id);
+          if (listEl) listEl.querySelectorAll(".team-item").forEach(el => {
+            el.addEventListener("click", () => {
+              const cur = userPredictions[q.id] || {};
+              userPredictions[q.id] = { team: {name: el.dataset.name, flag: el.dataset.flag}, goals: cur.goals || "" };
+              dd()?.classList.remove("open");
+              renderQuestions();
+            });
+          });
+        }, 0);
+        // Goals input
+        const goalsInp = card.querySelector(".combo-goals-inp");
+        if (goalsInp) goalsInp.addEventListener("input", () => {
+          const v = parseInt(goalsInp.value);
+          if (v > 0 && v <= 20) {
+            const cur = userPredictions[q.id] || {};
+            userPredictions[q.id] = { team: cur.team || null, goals: v };
+            if (cur.team) {
+              card.classList.add("answered");
+              card.querySelector(".q-num").style.color = "var(--cyan)";
+              card.querySelector(".q-num").style.opacity = "1";
+            }
+          }
+        });
+      }
+      return;
+    }
 
     let selHTML = answered ? `<div class="q-selected" data-qid="${q.id}">
       <span class="flag">${answered.flag}</span>
@@ -903,7 +1051,7 @@ function renderQuestions() {
     card.innerHTML = `
       <div class="q-header">
         <div class="q-num">${String(i+1).padStart(2,"0")}</div>
-        <div class="q-title">${q.title}</div>
+        <div class="q-title">${title}</div>
         ${answered ? '<div class="q-check">✅</div>' : ''}
       </div>
       ${selHTML}
@@ -1003,9 +1151,19 @@ function renderMyPredictions() {
   }
   const rows = answered.map(q => {
     const p = userPredictions[q.id];
+    let val;
+    if (q.type === "goals") {
+      val = `<span class="pred-flag">⚽</span><span>${p.value} גולים</span>`;
+    } else if (q.type === "combo") {
+      val = p.team
+        ? `<span class="pred-flag">${p.team.flag}</span><span>${p.team.name}</span><span style="color:var(--cyan);margin-right:6px">⚽ ${p.goals}</span>`
+        : `<span class="pred-flag">⚽</span><span>${p.goals} גולים</span>`;
+    } else {
+      val = `<span class="pred-flag">${p.flag}</span><span>${p.name}</span>`;
+    }
     return `<div class="my-pred-row">
       <div class="pred-label">${LABELS[q.id]}</div>
-      <div class="pred-val"><span class="pred-flag">${p.flag}</span><span>${p.name}</span></div>
+      <div class="pred-val">${val}</div>
     </div>`;
   }).join("");
   wrap.innerHTML = `<div class="my-pred-card">
@@ -1016,11 +1174,23 @@ function renderMyPredictions() {
 
 // ===== FRIENDS =====
 function buildPredCard(displayName, picks, isMe) {
-  const rows = QUESTIONS.filter(q => picks[q.id]).map(q => `
-    <div class="friend-row">
+  const rows = QUESTIONS.filter(q => picks[q.id]).map(q => {
+    const p = picks[q.id];
+    let val;
+    if (q.type === "goals") {
+      val = `<span>⚽ ${p.value} גולים</span>`;
+    } else if (q.type === "combo") {
+      val = p.team
+        ? `<span>${p.team.flag}</span><span>${p.team.name}</span><span style="color:var(--cyan);margin-right:6px">⚽ ${p.goals}</span>`
+        : `<span>⚽ ${p.goals} גולים</span>`;
+    } else {
+      val = `<span>${p.flag}</span><span>${p.name}</span>`;
+    }
+    return `<div class="friend-row">
       <div class="f-label">${LABELS[q.id]}</div>
-      <div class="f-val"><span>${picks[q.id].flag}</span><span>${picks[q.id].name}</span></div>
-    </div>`).join("");
+      <div class="f-val">${val}</div>
+    </div>`;
+  }).join("");
   const badge = isMe ? ' <span style="background:var(--cyan);color:var(--dark);border-radius:6px;font-size:10px;padding:2px 6px;font-weight:900;">אני</span>' : '';
   return `<div class="friend-card" ${isMe ? 'style="border-color:rgba(0,229,200,0.4)"' : ''}>
     <div class="friend-name">${displayName}${badge}</div>

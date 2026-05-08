@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ניחושי מונדיאל 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cyan: #00E5C8;
+    --blue: #1A3AFF;
+    --red: #00E5C8;
+    --yellow: #FFE900;
+    --green: #00C853;
+    --purple: #9B27AF;
+    --orange: #FF6B00;
+    --dark: #0A0A0F;
+    --card-bg: #12121A;
+    --border: rgba(0,229,200,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--dark);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(0,229,200,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0,229,200,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 50% at 50% 50%, rgba(26,58,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 16px 16px 14px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .rainbow-bar {
+    position: absolute;
+    left: 0; right: 0;
+    height: 5px;
+    display: flex;
+  }
+  .rainbow-bar.top { top: 0; }
+  .rainbow-bar.bottom { bottom: 0; }
+  .rainbow-bar span { flex: 1; display: block; }
+
+  .logo-wrapper {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .logo-26 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    direction: ltr;
+  }
+
+  .logo-26 .n2, .logo-26 .n6 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(68px, 20vw, 110px);
+    color: var(--yellow);
+    letter-spacing: -3px;
+    text-shadow: 4px 4px 0 rgba(0,0,0,0.45);
+    line-height: 0.88;
+  }
+
+  .logo-26 .trophy-center {
+    position: absolute;
+    font-size: clamp(26px, 7vw, 46px);
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.7));
+    z-index: 2;
+  }
+
+  .logo-fifa {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(10px, 2.5vw, 14px);
+    letter-spacing: 5px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .site-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(18px, 5.5vw, 30px);
+    letter-spacing: 4px;
+    color: #fff;
+    margin-top: 2px;
+  }
+  .site-title span { color: var(--cyan); }
+
+  /* ===== TAB BUTTONS ===== */
+  .tab-bar {
+    display: flex;
+    gap: 10px;
+    padding: 0 16px;
+    margin: 8px 0 6px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 11px 8px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    background: var(--card-bg);
+    color: rgba(255,255,255,0.45);
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, #003030, var(--cyan));
+    border-color: var(--cyan);
+    color: #fff;
+  }
+
+  /* ===== COUNTDOWN ===== */
+  .countdown-wrap {
+    background: linear-gradient(135deg, #0a1a8a 0%, #1A3AFF 100%);
+    border-radius: 16px;
+    margin: 0 16px 10px;
+    padding: 13px 16px;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .countdown-wrap::after {
+    content: '⚽';
+    position: absolute;
+    font-size: 90px;
+    left: -12px;
+    bottom: -18px;
+    opacity: 0.07;
+  }
+
+  .countdown-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .countdown-tiles {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    direction: ltr;
+  }
+
+  .tile {
+    flex: 1;
+    max-width: 68px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 10px;
+    padding: 8px 4px 6px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .tile-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 30px;
+    color: var(--cyan);
+    line-height: 1;
+    display: block;
+  }
+
+  .tile-label {
+    font-size: 8px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+
+  /* ===== AUTH ===== */
+  #auth-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  #auth-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 15% 0%, rgba(0,229,200,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 85% 100%, rgba(0,229,200,0.12) 0%, transparent 55%);
+  }
+
+  .auth-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 36px 28px;
+    width: 100%;
+    max-width: 360px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cyan), var(--orange), var(--yellow), var(--green), var(--cyan), var(--blue), var(--purple));
+  }
+
+  
+  .auth-logo-26 .an2, .auth-logo-26 .an6 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 80px;
+    color: var(--yellow);
+    letter-spacing: -3px;
+    line-height: 0.85;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.5);
+  }
+  .auth-logo-26 {
+    direction: ltr;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .auth-logo-26 .atrophy {
+    position: absolute;
+    font-size: 34px;
+    z-index: 2;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .auth-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 26px;
+    color: #fff;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+  }
+  .auth-title span { color: var(--cyan); }
+
+  .auth-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 24px;
+  }
+
+  .auth-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #fff;
+    font-family: 'Heebo', sans-serif;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 14px;
+  }
+  .auth-input:focus { border-color: var(--cyan); }
+
+  .auth-btn {
+    width: 100%;
+    background: var(--cyan);
+    color: var(--dark);
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+    letter-spacing: 1px;
+  }
+  .auth-btn:active { transform: scale(0.97); opacity: 0.9; }
+
+  /* ===== APP ===== */
+  #app { position: relative; z-index: 10; padding-bottom: 50px; }
+
+  .user-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 16px 4px;
+  }
+  .user-greeting { font-size: 12px; color: rgba(255,255,255,0.45); }
+  .user-name { color: var(--cyan); font-weight: 700; }
+
+  .logout-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.35);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  /* ===== VIEWS ===== */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ===== QUESTIONS ===== */
+  .questions-wrap { padding: 0 16px; }
+
+  .q-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .q-card.answered { border-color: rgba(0,229,200,0.35); }
+
+  .q-header {
+    padding: 14px 16px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .q-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 30px;
+    color: var(--red);
+    opacity: 0.3;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: opacity 0.3s;
+  }
+  .q-card.answered .q-num { opacity: 1; color: var(--cyan); }
+
+  .q-title { font-size: 15px; font-weight: 700; line-height: 1.3; flex: 1; padding-top: 3px; }
+  .q-check { font-size: 18px; flex-shrink: 0; padding-top: 3px; }
+
+  .q-selected {
+    margin: 0 14px 12px;
+    background: rgba(0,229,200,0.07);
+    border: 1px solid rgba(0,229,200,0.22);
+    border-radius: 12px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .q-selected .flag { font-size: 20px; }
+  .q-change { margin-right: auto; font-size: 11px; color: var(--cyan); opacity: 0.7; }
+
+  .q-open-btn {
+    margin: 0 14px 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px dashed rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .q-open-btn:active { background: rgba(0,229,200,0.08); border-color: var(--cyan); color: var(--cyan); }
+
+  .q-dropdown { display: none; padding: 0 10px 10px; }
+  .q-dropdown.open { display: block; }
+
+  .search-box {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 9px 12px;
+    color: #fff;
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 8px;
+    direction: rtl;
+  }
+  .search-box::placeholder { color: rgba(255,255,255,0.22); }
+
+  .teams-list {
+    max-height: 220px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .teams-list::-webkit-scrollbar { width: 3px; }
+  .teams-list::-webkit-scrollbar-thumb { background: rgba(0,229,200,0.25); border-radius: 2px; }
+
+  .team-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 9px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+    font-size: 12px;
+  }
+  .team-item:active { background: rgba(0,229,200,0.1); border-color: rgba(0,229,200,0.4); }
+  .team-item .flag { font-size: 18px; flex-shrink: 0; }
+  .team-item .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .scorers-list {
+    max-height: 260px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .scorers-list::-webkit-scrollbar { width: 3px; }
+  .scorers-list::-webkit-scrollbar-thumb { background: rgba(0,229,200,0.25); border-radius: 2px; }
+
+  .scorer-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 9px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .scorer-item:active { background: rgba(0,229,200,0.1); border-color: rgba(0,229,200,0.4); }
+  .scorer-item .flag { font-size: 20px; flex-shrink: 0; }
+  .scorer-item .scorer-info { flex: 1; }
+  .scorer-item .scorer-name { font-size: 13px; font-weight: 700; }
+  .scorer-item .scorer-country { font-size: 11px; color: rgba(255,255,255,0.38); }
+
+  /* Save */
+  .save-wrap { padding: 6px 16px 0; }
+
+  .save-btn {
+    width: 100%;
+    background: var(--yellow);
+    color: var(--dark);
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .save-btn:active { transform: scale(0.98); }
+  .save-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .save-btn.saved { background: linear-gradient(135deg, var(--green), #006b2b); }
+
+  /* ===== MY PREDICTIONS VIEW ===== */
+  .my-preds-wrap { padding: 10px 16px 0; }
+
+  .my-pred-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .my-pred-header {
+    background: linear-gradient(135deg, #003a3a, var(--cyan));
+    padding: 12px 16px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.92);
+  }
+
+  .my-pred-rows { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 7px; }
+
+  .my-pred-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .my-pred-row .pred-label { font-size: 11px; color: rgba(255,255,255,0.38); width: 90px; flex-shrink: 0; text-align: right; }
+  .my-pred-row .pred-val { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; flex: 1; }
+  .my-pred-row .pred-flag { font-size: 20px; }
+
+  .empty-state { text-align: center; padding: 44px 20px; color: rgba(255,255,255,0.28); font-size: 14px; line-height: 1.7; }
+  .empty-state .empty-icon { font-size: 40px; display: block; margin-bottom: 12px; }
+
+  /* ===== FRIENDS VIEW ===== */
+  .friends-wrap { padding: 10px 16px 0; }
+
+  .friend-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 14px 15px;
+    margin-bottom: 10px;
+  }
+
+  .friend-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .friend-name::before { content: '👤'; font-size: 13px; }
+
+  .friend-rows { display: flex; flex-direction: column; gap: 6px; }
+
+  .friend-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .friend-row .f-label { color: rgba(255,255,255,0.33); font-size: 11px; width: 78px; flex-shrink: 0; text-align: right; }
+  .friend-row .f-val { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+
+  /* Locked */
+  .locked-banner {
+    background: linear-gradient(135deg, var(--blue), #0a1a8a);
+    border-radius: 12px;
+    padding: 11px 16px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 16px 12px;
+    display: none;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--green);
+    color: var(--dark);
+    padding: 11px 22px;
+    border-radius: 40px;
+    font-weight: 900;
+    font-size: 14px;
+    z-index: 999;
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .loading { text-align: center; padding: 28px; color: rgba(255,255,255,0.22); font-size: 13px; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo-26">
+      <span class="an2">2</span>
+      <span class="atrophy">🏆</span>
+      <span class="an6">6</span>
+    </div>
+    <div class="auth-title">ניחושי <span>מונדיאל</span> 2026</div>
+    <div class="auth-sub">הכנס שם כדי להשתתף</div>
+    <input type="text" class="auth-input" id="name-input" placeholder="השם שלך..." maxlength="20">
+    <button class="auth-btn" id="enter-btn">בואו נתחיל ⚽</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none">
+
+  <header>
+    <div class="rainbow-bar top">
+      <span style="background:#CC0000"></span><span style="background:#FF6B00"></span>
+      <span style="background:#FFE900"></span><span style="background:#00C853"></span>
+      <span style="background:#00E5C8"></span><span style="background:#1A3AFF"></span>
+      <span style="background:#9B27AF"></span><span style="background:#FF69B4"></span>
+    </div>
+
+    <div class="logo-wrapper">
+      <div class="logo-26">
+        <span class="n2">2</span>
+        <span class="trophy-center">🏆</span>
+        <span class="n6">6</span>
+      </div>
+      <div class="logo-fifa">FIFA WORLD CUP™</div>
+      <div class="site-title">ניחושי <span>מונדיאל</span> 2026</div>
+    </div>
+
+    <div class="rainbow-bar bottom">
+      <span style="background:#9B27AF"></span><span style="background:#1A3AFF"></span>
+      <span style="background:#00E5C8"></span><span style="background:#00C853"></span>
+      <span style="background:#FFE900"></span><span style="background:#FF6B00"></span>
+      <span style="background:#CC0000"></span><span style="background:#FF69B4"></span>
+    </div>
+  </header>
+
+  <div class="user-bar">
+    <div class="user-greeting">שלום, <span class="user-name" id="display-name"></span></div>
+    <button class="logout-btn" id="logout-btn">התנתק</button>
+  </div>
+
+  <!-- TAB BUTTONS -->
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tab-guess">⚽ הניחושים שלי</button>
+    <button class="tab-btn" id="tab-friends">👥 ניחושי החברים</button>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-wrap">
+    <div class="countdown-label">⏱ ספירה לאחור לבעיטת הפתיחה • 11.6.2026 • 22:00</div>
+    <div class="countdown-tiles">
+      <div class="tile"><span class="tile-num" id="cd-days">--</span><div class="tile-label">ימים</div></div>
+      <div class="tile"><span class="tile-num" id="cd-hours">--</span><div class="tile-label">שעות</div></div>
+      <div class="tile"><span class="tile-num" id="cd-mins">--</span><div class="tile-label">דקות</div></div>
+      <div class="tile"><span class="tile-num" id="cd-secs">--</span><div class="tile-label">שניות</div></div>
+    </div>
+  </div>
+
+  <div id="locked-banner" class="locked-banner">🔒 הניחושים נעולים — הטורניר התחיל!</div>
+
+  <!-- VIEW: GUESSING -->
+  <div id="view-guess" class="view active">
+    <div class="questions-wrap" id="questions-wrap"></div>
+    <div class="save-wrap">
+      <button class="save-btn" id="save-btn">💾 שמור את הניחושים שלי</button>
+    </div>
+  </div>
+
+  <!-- VIEW: MY PREDICTIONS -->
+  <div id="view-my" class="view">
+    <div class="my-preds-wrap" id="my-preds-wrap"></div>
+  </div>
+
+  <!-- VIEW: FRIENDS -->
+  <div id="view-friends" class="view">
+    <div class="friends-wrap" id="friends-list"><div class="loading">טוען...</div></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC4_tiC9Vr3tfpfEVf8No9Ds8SzBSwG4UY",
+  authDomain: "world-cup-e9e3c.firebaseapp.com",
+  projectId: "world-cup-e9e3c",
+  storageBucket: "world-cup-e9e3c.firebasestorage.app",
+  messagingSenderId: "179481389963",
+  appId: "1:179481389963:web:aa853acc0d6cc992f51d8e",
+  measurementId: "G-K2X5VJNR4N"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// ===== DATA =====
+const TEAMS = [
+  // מועדפות
+  {name:"ארגנטינה",flag:"🇦🇷"},{name:"צרפת",flag:"🇫🇷"},{name:"ברזיל",flag:"🇧🇷"},
+  {name:"אנגליה",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},{name:"ספרד",flag:"🇪🇸"},{name:"גרמניה",flag:"🇩🇪"},
+  {name:"פורטוגל",flag:"🇵🇹"},{name:"הולנד",flag:"🇳🇱"},{name:"בלגיה",flag:"🇧🇪"},
+  {name:"אורוגוואי",flag:"🇺🇾"},
+  // שאר הנבחרות
+  {name:"מקסיקו",flag:"🇲🇽"},{name:"דרום קוריאה",flag:"🇰🇷"},{name:"דרום אפריקה",flag:"🇿🇦"},
+  {name:"צ'כיה",flag:"🇨🇿"},{name:"קנדה",flag:"🇨🇦"},{name:"שוויץ",flag:"🇨🇭"},
+  {name:"קטר",flag:"🇶🇦"},{name:"בוסניה",flag:"🇧🇦"},{name:"סקוטלנד",flag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿"},
+  {name:"מרוקו",flag:"🇲🇦"},{name:"האיטי",flag:"🇭🇹"},{name:"ארצות הברית",flag:"🇺🇸"},
+  {name:"אוסטרליה",flag:"🇦🇺"},{name:"פרגוואי",flag:"🇵🇾"},{name:"טורקיה",flag:"🇹🇷"},
+  {name:"אקוודור",flag:"🇪🇨"},{name:"חוף השנהב",flag:"🇨🇮"},{name:"קורסאו",flag:"🇨🇼"},
+  {name:"יפן",flag:"🇯🇵"},{name:"תוניסיה",flag:"🇹🇳"},{name:"שבדיה",flag:"🇸🇪"},
+  {name:"מצרים",flag:"🇪🇬"},{name:"איראן",flag:"🇮🇷"},{name:"ניו זילנד",flag:"🇳🇿"},
+  {name:"ערב הסעודית",flag:"🇸🇦"},{name:"כף ורדה",flag:"🇨🇻"},{name:"נורבגיה",flag:"🇳🇴"},
+  {name:"סנגל",flag:"🇸🇳"},{name:"עיראק",flag:"🇮🇶"},{name:"אוסטריה",flag:"🇦🇹"},
+  {name:"אלג'יריה",flag:"🇩🇿"},{name:"ירדן",flag:"🇯🇴"},{name:"קולומביה",flag:"🇨🇴"},
+  {name:"אוזבקיסטן",flag:"🇺🇿"},{name:"קונגו",flag:"🇨🇩"},{name:"קרואטיה",flag:"🇭🇷"},
+  {name:"גאנה",flag:"🇬🇭"},{name:"פנמה",flag:"🇵🇦"},
+];
+
+const SCORERS = [
+  {name:"ליאו מסי",          country:"ארגנטינה", flag:"🇦🇷"},
+  {name:"כריסטיאנו רונאלדו", country:"פורטוגל",  flag:"🇵🇹"},
+  {name:"קיליאן אמבפה",      country:"צרפת",     flag:"🇫🇷"},
+  {name:"ארלינג האלנד",      country:"נורווגיה", flag:"🇳🇴"},
+  {name:"ויניסיוס ג'וניור",  country:"ברזיל",    flag:"🇧🇷"},
+  {name:"לאמין יאמל",        country:"ספרד",     flag:"🇪🇸"},
+  {name:"הארי קיין",         country:"אנגליה",   flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
+  {name:"חוליאן אלברז",      country:"ארגנטינה", flag:"🇦🇷"},
+  {name:"מוחמד סאלח",        country:"מצרים",    flag:"🇪🇬"},
+  {name:"ראפיניה",            country:"ברזיל",    flag:"🇧🇷"},
+  {name:"ג'אמאל מוסיאלה",    country:"גרמניה",   flag:"🇩🇪"},
+  {name:"ראפאל לאו",          country:"פורטוגל",  flag:"🇵🇹"},
+  {name:"פדרי",               country:"ספרד",     flag:"🇪🇸"},
+  {name:"לאוטרו מרטינס",     country:"ארגנטינה", flag:"🇦🇷"},
+  {name:"ביקרם ג'אמאל",      country:"קנדה",     flag:"🇨🇦"},
+  {name:"גיליאן אנגולו",     country:"קולומביה", flag:"🇨🇴"},
+  {name:"מרקוס ראשפורד",     country:"אנגליה",   flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
+  {name:"פלורין יילדיז",     country:"טורקיה",   flag:"🇹🇷"},
+];
+
+const QUESTIONS = [
+  {id:"champion",      title:"🏆 מי תהיה אלופת העולם?",         type:"team"},
+  {id:"runner_up",     title:"🥈 מי תהיה סגנית האלופה?",         type:"team"},
+  {id:"top_scorer",    title:"⚽ מי יבקיע הכי הרבה שערים?",      type:"scorer"},
+  {id:"disappointment",title:"😞 מי תהיה המאכזבת של המונדיאל?", type:"team"},
+  {id:"surprise",      title:"🌟 מי תהיה הפתעת המונדיאל?",       type:"team"},
+];
+
+const LABELS = {
+  champion:"אלופה", runner_up:"סגנית", top_scorer:"מבקיע",
+  disappointment:"מאכזבת", surprise:"הפתעה"
+};
+
+// ===== STATE =====
+let currentUser = null;
+let userPredictions = {};
+let isLocked = false;
+let activeTab = "guess"; // guess | my | friends
+let friendsUnsubscribe = null;
+
+const kickoff = new Date("2026-06-11T22:00:00+03:00");
+
+function checkLocked() {
+  isLocked = new Date() >= kickoff;
+  if (isLocked) {
+    document.getElementById("locked-banner").style.display = "block";
+    document.getElementById("save-btn").disabled = true;
+  }
+}
+
+// ===== COUNTDOWN =====
+function updateCountdown() {
+  const diff = kickoff - new Date();
+  if (diff <= 0) {
+    ["days","hours","mins","secs"].forEach(u => document.getElementById("cd-"+u).textContent = "00");
+    return;
+  }
+  document.getElementById("cd-days").textContent  = String(Math.floor(diff/86400000)).padStart(2,"0");
+  document.getElementById("cd-hours").textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,"0");
+  document.getElementById("cd-mins").textContent  = String(Math.floor((diff%3600000)/60000)).padStart(2,"0");
+  document.getElementById("cd-secs").textContent  = String(Math.floor((diff%60000)/1000)).padStart(2,"0");
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ===== TABS =====
+function switchTab(tab) {
+  activeTab = tab;
+  document.getElementById("tab-guess").classList.toggle("active", tab === "guess" || tab === "my");
+  document.getElementById("tab-friends").classList.toggle("active", tab === "friends");
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+
+  if (tab === "guess") {
+    document.getElementById("view-guess").classList.add("active");
+  } else if (tab === "my") {
+    document.getElementById("view-my").classList.add("active");
+    renderMyPredictions();
+  } else if (tab === "friends") {
+    document.getElementById("view-friends").classList.add("active");
+    listenFriends();
+  }
+}
+
+// Tab "הניחושים שלי" toggles between guess form and my summary
+document.getElementById("tab-guess").addEventListener("click", () => {
+  if (activeTab === "guess") switchTab("my");
+  else switchTab("guess");
+});
+
+document.getElementById("tab-friends").addEventListener("click", () => {
+  switchTab("friends");
+});
+
+// ===== AUTH =====
+document.getElementById("enter-btn").addEventListener("click", async () => {
+  const name = document.getElementById("name-input").value.trim();
+  if (!name) return;
+  document.getElementById("enter-btn").textContent = "...";
+  try {
+    const cred = await signInAnonymously(auth);
+    await setDoc(doc(db, "users", cred.user.uid), {displayName: name}, {merge: true});
+    currentUser = {uid: cred.user.uid, name};
+    showApp();
+  } catch(e) {
+    alert("שגיאה: " + e.message);
+    document.getElementById("enter-btn").textContent = "בואו נתחיל ⚽";
+  }
+});
+
+document.getElementById("name-input").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("enter-btn").click();
+});
+
+document.getElementById("logout-btn").addEventListener("click", async () => {
+  if (friendsUnsubscribe) { friendsUnsubscribe(); friendsUnsubscribe = null; }
+  await signOut(auth);
+  currentUser = null; userPredictions = {};
+  document.getElementById("app").style.display = "none";
+  document.getElementById("auth-screen").style.display = "flex";
+  document.getElementById("name-input").value = "";
+  document.getElementById("enter-btn").textContent = "בואו נתחיל ⚽";
+});
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (snap.exists()) {
+      currentUser = {uid: user.uid, name: snap.data().displayName};
+      const predSnap = await getDoc(doc(db, "predictions", user.uid));
+      if (predSnap.exists()) userPredictions = predSnap.data().picks || {};
+      showApp();
+    }
+  }
+});
+
+function showApp() {
+  document.getElementById("auth-screen").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("display-name").textContent = currentUser.name;
+  checkLocked();
+  renderQuestions();
+}
+
+// ===== RENDER QUESTIONS =====
+function renderQuestions() {
+  const wrap = document.getElementById("questions-wrap");
+  wrap.innerHTML = "";
+  QUESTIONS.forEach((q, i) => {
+    const answered = userPredictions[q.id];
+    const card = document.createElement("div");
+    card.className = "q-card" + (answered ? " answered" : "");
+    card.id = "qcard-" + q.id;
+
+    let selHTML = answered ? `<div class="q-selected" data-qid="${q.id}">
+      <span class="flag">${answered.flag}</span>
+      <span>${answered.name}</span>
+      ${!isLocked ? '<span class="q-change">שנה ▾</span>' : ''}
+    </div>` : "";
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${String(i+1).padStart(2,"0")}</div>
+        <div class="q-title">${q.title}</div>
+        ${answered ? '<div class="q-check">✅</div>' : ''}
+      </div>
+      ${selHTML}
+      ${!isLocked ? `
+        ${!answered ? `<div class="q-open-btn" data-qid="${q.id}">בחר ${q.type === 'scorer' ? 'שחקן' : 'נבחרת'} ▾</div>` : ''}
+        <div class="q-dropdown" id="dropdown-${q.id}">
+          <input type="text" class="search-box" placeholder="🔍 חיפוש...">
+          <div class="${q.type === 'scorer' ? 'scorers-list' : 'teams-list'}" id="list-${q.id}"></div>
+        </div>` : ''}
+    `;
+    wrap.appendChild(card);
+
+    if (!isLocked) {
+      // toggle dropdown on "שנה" click
+      if (answered) {
+        card.querySelector(".q-selected").addEventListener("click", () => {
+          document.getElementById("dropdown-" + q.id)?.classList.toggle("open");
+        });
+      }
+      // toggle dropdown on open button click
+      const openBtn = card.querySelector(".q-open-btn");
+      if (openBtn) {
+        openBtn.addEventListener("click", () => {
+          const dd = document.getElementById("dropdown-" + q.id);
+          dd?.classList.toggle("open");
+          openBtn.textContent = dd?.classList.contains("open")
+            ? (q.type === 'scorer' ? 'סגור ▴' : 'סגור ▴')
+            : `בחר ${q.type === 'scorer' ? 'שחקן' : 'נבחרת'} ▾`;
+        });
+      }
+      const sb = card.querySelector(".search-box");
+      if (sb) sb.addEventListener("input", e => renderList(q.id, e.target.value, q.type));
+      renderList(q.id, "", q.type);
+    }
+  });
+}
+
+function renderList(qid, filter, type) {
+  const listEl = document.getElementById("list-" + qid);
+  if (!listEl) return;
+  const f = filter.toLowerCase();
+
+  if (type === "scorer") {
+    const items = SCORERS.filter(s => s.name.includes(f) || s.country.includes(f));
+    listEl.innerHTML = items.map(s => `
+      <div class="scorer-item" data-qid="${qid}" data-name="${s.name}" data-flag="${s.flag}">
+        <span class="flag">${s.flag}</span>
+        <div class="scorer-info">
+          <div class="scorer-name">${s.name}</div>
+          <div class="scorer-country">${s.country}</div>
+        </div>
+      </div>`).join("");
+  } else {
+    const items = TEAMS.filter(t => t.name.includes(f));
+    listEl.innerHTML = items.map(t => `
+      <div class="team-item" data-qid="${qid}" data-name="${t.name}" data-flag="${t.flag}">
+        <span class="flag">${t.flag}</span>
+        <span class="name">${t.name}</span>
+      </div>`).join("");
+  }
+
+  listEl.querySelectorAll(".team-item, .scorer-item").forEach(el => {
+    el.addEventListener("click", () => {
+      userPredictions[el.dataset.qid] = {name: el.dataset.name, flag: el.dataset.flag};
+      renderQuestions();
+    });
+  });
+}
+
+// ===== SAVE =====
+document.getElementById("save-btn").addEventListener("click", async () => {
+  if (!currentUser || isLocked) return;
+  if (Object.keys(userPredictions).length === 0) { showToast("בחר לפחות ניחוש אחד!"); return; }
+  const btn = document.getElementById("save-btn");
+  btn.textContent = "שומר..."; btn.disabled = true;
+  try {
+    await setDoc(doc(db, "predictions", currentUser.uid), {
+      uid: currentUser.uid, displayName: currentUser.name,
+      picks: userPredictions, updatedAt: new Date().toISOString()
+    });
+    btn.textContent = "✅ נשמר!"; btn.classList.add("saved");
+    showToast("🎉 הניחושים שלך נשמרו!");
+    setTimeout(() => { btn.textContent = "💾 עדכן ניחושים"; btn.disabled = false; btn.classList.remove("saved"); }, 2800);
+  } catch(e) {
+    showToast("שגיאה: " + e.message);
+    btn.textContent = "💾 שמור את הניחושים שלי"; btn.disabled = false;
+  }
+});
+
+// ===== MY PREDICTIONS =====
+function renderMyPredictions() {
+  const wrap = document.getElementById("my-preds-wrap");
+  const answered = QUESTIONS.filter(q => userPredictions[q.id]);
+  if (answered.length === 0) {
+    wrap.innerHTML = `<div class="empty-state"><span class="empty-icon">🤔</span>עדיין לא מילאת ניחושים.<br>לחץ על "הניחושים שלי" שוב כדי למלא!</div>`;
+    return;
+  }
+  const rows = answered.map(q => {
+    const p = userPredictions[q.id];
+    return `<div class="my-pred-row">
+      <div class="pred-label">${LABELS[q.id]}</div>
+      <div class="pred-val"><span class="pred-flag">${p.flag}</span><span>${p.name}</span></div>
+    </div>`;
+  }).join("");
+  wrap.innerHTML = `<div class="my-pred-card">
+    <div class="my-pred-header">⚽ הניחושים של ${currentUser.name}</div>
+    <div class="my-pred-rows">${rows}</div>
+  </div>`;
+}
+
+// ===== FRIENDS =====
+function buildPredCard(displayName, picks, isMe) {
+  const rows = QUESTIONS.filter(q => picks[q.id]).map(q => `
+    <div class="friend-row">
+      <div class="f-label">${LABELS[q.id]}</div>
+      <div class="f-val"><span>${picks[q.id].flag}</span><span>${picks[q.id].name}</span></div>
+    </div>`).join("");
+  const badge = isMe ? ' <span style="background:var(--cyan);color:var(--dark);border-radius:6px;font-size:10px;padding:2px 6px;font-weight:900;">אני</span>' : '';
+  return `<div class="friend-card" ${isMe ? 'style="border-color:rgba(0,229,200,0.4)"' : ''}>
+    <div class="friend-name">${displayName}${badge}</div>
+    <div class="friend-rows">${rows || '<div style="color:rgba(255,255,255,0.22);font-size:12px">לא מילא עדיין</div>'}</div>
+  </div>`;
+}
+
+function listenFriends() {
+  if (friendsUnsubscribe) return;
+  const q = query(collection(db, "predictions"), orderBy("updatedAt", "desc"));
+  friendsUnsubscribe = onSnapshot(q, snap => {
+    const list = document.getElementById("friends-list");
+    // My card first
+    const myCard = buildPredCard(currentUser.name, userPredictions, true);
+    // Friends
+    const friendDocs = snap.docs.filter(d => d.id !== currentUser?.uid);
+    const friendCards = friendDocs.map(d => {
+      const data = d.data();
+      return buildPredCard(data.displayName, data.picks || {}, false);
+    }).join("");
+    list.innerHTML = myCard + (friendDocs.length === 0
+      ? `<div class="loading" style="margin-top:8px">עדיין אין ניחושים של חברים 👀<br><br>שלח לחברים את הקישור!</div>`
+      : friendCards);
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3000);
+}
+</script>
+</body>
+</html>
